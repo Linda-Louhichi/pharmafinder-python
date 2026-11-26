@@ -1,0 +1,5 @@
+code_medicament,nom,quantite,statut
+D001, doliprane 500 ,20,en stock
+D001, doliprane 500 ,20,en stock
+A002,AMOXIL,-5,rupture
+P003,Paracétamol,,stock faible
