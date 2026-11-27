@@ -11,6 +11,8 @@ def se_connecter():
     """Se connecte à l'API (POST /api/auth/login) et renvoie le token JWT."""
     if config.MODE_SIMULATION:
         return "faux-token-de-test"
+    if not config.AUTHENTIFICATION:
+        return ""
 
     try:
         reponse = requests.post(
@@ -119,6 +121,7 @@ def relancer_pharmacie(token, pharmacie_id, message):
         raise ErreurAPI(f"Relance impossible : {erreur}")
     return reponse.json()
 
+
 def recuperer_statistiques(token):
     """Récupère les statistiques de recherche (GET /api/admin/stats)."""
     if config.MODE_SIMULATION:
@@ -144,8 +147,39 @@ def recuperer_statistiques(token):
         raise ErreurAPI(f"Lecture des statistiques impossible : {erreur}")
     return reponse.json()
 
+
+def trouver_id_medicament(token, code):
+    """Trouve l'id d'un médicament à partir de son code (champ 'code')."""
+    if config.MODE_SIMULATION:
+        return {"D001": 1, "A002": 2, "P003": 3}.get(code)
+
+    for medicament in rechercher_medicaments(token, code):
+        if str(medicament.get("code", "")).upper() == code.upper():
+            return medicament.get("id")
+    return None
+
+
+def mettre_a_jour_stock(token, pharmacie_id, medicament_id, quantite):
+    """Met à jour un stock (PUT /api/pharmacies/{id}/stock/{medId}?quantity=...)."""
+    if config.MODE_SIMULATION:
+        print(f"[SIMULATION] Stock pharmacie {pharmacie_id}, médicament {medicament_id} -> {quantite}")
+        return {"ok": True}
+
+    try:
+        reponse = requests.put(
+            f"{config.API_URL}/api/pharmacies/{pharmacie_id}/stock/{medicament_id}",
+            params={"quantity": quantite},
+            headers={"Authorization": f"Bearer {token}"},
+            timeout=config.DELAI_SECONDES,
+        )
+        reponse.raise_for_status()
+    except requests.RequestException as erreur:
+        raise ErreurAPI(f"Mise à jour du stock impossible : {erreur}")
+    return reponse.json()
+
+
 if __name__ == "__main__":
     # Petit test : connexion puis recherche
     token = se_connecter()
-    print("Token reçu :", token)
+    print("Token reçu :", repr(token))
     print("Résultats pour 'para' :", rechercher_medicaments(token, "para"))

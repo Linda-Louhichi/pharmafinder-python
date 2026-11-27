@@ -1,13 +1,11 @@
-# Adresse de l'API Spring Boot (à demander à Fadwa et Nesrin)
 API_URL = "http://localhost:8080"
-
-# Compte utilisé par ton service Python pour se connecter
-EMAIL = "admin@pharmafinder.tn"
+EMAIL = "a_changer"
 MOT_DE_PASSE = "a_changer"
 
-# True = fausses réponses (pour tester sans le backend)
-# False = vraie connexion à l'API Spring Boot
-MODE_SIMULATION = True
+# False tant que le backend n'a pas de connexion (JWT)
+AUTHENTIFICATION = False
 
-# Temps maximum d'attente d'une réponse (en secondes)
+# False = vraie connexion à l'API Spring Boot
+MODE_SIMULATION = False
+
 DELAI_SECONDES = 10

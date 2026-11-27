@@ -18,6 +18,7 @@ def test_recherche_simulation(monkeypatch):
 
 def test_connexion_impossible(monkeypatch):
     monkeypatch.setattr(config, "MODE_SIMULATION", False)
+    monkeypatch.setattr(config, "AUTHENTIFICATION", True)
 
     def faux_post(*args, **kwargs):
         raise requests.ConnectionError("serveur éteint")
